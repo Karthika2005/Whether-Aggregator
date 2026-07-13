@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aerogram — Weather Aggregator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="board">
+
+    <header class="board__header">
+      <div class="brand">
+        <span class="brand__mark">△</span>
+        <span class="brand__name">Aerogram</span>
+      </div>
+      <p class="brand__tag">a small weather aggregator</p>
+    </header>
+
+    <form class="search" id="searchForm" autocomplete="off">
+      <input type="text" id="cityInput" placeholder="Search a city — e.g. Chennai, Coimbatore, Madurai" />
+      <button type="submit">Look up</button>
+    </form>
+
+    <div id="status" class="status"></div>
+
+    <section id="result" class="result hidden">
+
+      <div class="current">
+        <div class="current__place">
+          <h1 id="placeName">—</h1>
+          <p id="placeMeta">—</p>
+        </div>
+        <div class="current__temp">
+          <span id="tempValue">--</span><span class="unit">°C</span>
+        </div>
+        <p id="condition" class="condition">—</p>
+      </div>
+
+      <div class="tape" id="instrumentTape">
+        <!-- filled by JS: FEELS LIKE / HUMIDITY / WIND / PRECIP -->
+      </div>
+
+      <div class="panel">
+        <h2 class="panel__title">7-day outlook</h2>
+        <div id="forecastRow" class="forecast"></div>
+      </div>
+
+      <div class="panel sources">
+        <h2 class="panel__title">Sources compared</h2>
+        <div id="sourceCompare" class="sources__grid"></div>
+        <p class="sources__note">Aerogram cross-checks Open‑Meteo against wttr.in so a single feed's blind spot doesn't become your forecast.</p>
+      </div>
+
+    </section>
+
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>
